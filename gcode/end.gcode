@@ -2,7 +2,7 @@
 
 G90                                      ; Absolute XYZ positioning
 M83                                      ; Relative extrusion
-G1 E-4 F2400                              ; Keep the stock total end retraction
+; OrcaSlicer already performs the configured final retraction before this block.
 M104 S0                                  ; Hotend off
 M140 S0                                  ; Bed off
 M107                                     ; Part cooling fan off
