@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-12-07T04:31:54.750439+00:00",
+  "scope": "All current user preset JSON/metadata files and sanitized application preferences on both machines.",
+  "hosts": {
+    "macos": {
+      "orcaslicer_version": "2.5.3",
+      "files": [
+        {
+          "path": "OrcaSlicer.conf",
+          "sha256": "09648590d1d2d294bf0586afa080e16391c60a7f179e87569e5f67d31f188633"
+        },
+        {
+          "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.info",
+          "sha256": "73a4fbd518ec55b1fd8f418e6eb11e1a203365ceda3463cad65c6c5b2d9b2c56"
+        },
+        {
+          "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
+          "sha256": "cd4e835ff63974d008005aa96ae1f71c6a4735157c3848bd0e325f9ed3d08a0d"
+        },
+        {
+          "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.info",
+          "sha256": "0bc0014846c8eeb62826d288776552d0f89e4eff96dba4d146df3cde5f59ebc4"
+        },
+        {
+          "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.json",
+          "sha256": "d5bab69ea5382a2cfe80a1a10879d51f8f16ea6848d46a4e4055ab946a31b2cb"
+        }
+      ],
+      "custom_machine_presets": 1,
+      "custom_process_presets": 1,
+      "custom_filament_presets": 0,
+      "removed_fields": [
+        "OrcaSlicer.conf:local_machines",
+        "OrcaSlicer.conf:last_selected_machine",
+        "OrcaSlicer.conf:recent",
+        "OrcaSlicer.conf:recent_projects",
+        "OrcaSlicer.conf:app.slicer_uuid",
+        "OrcaSlicer.conf:app.download_path",
+        "OrcaSlicer.conf:app.last_export_path",
+        "OrcaSlicer.conf:app.last_backup_path",
+        "OrcaSlicer.conf:app.preset_folder",
+        "OrcaSlicer.conf:app.tls_accepted_cert_store_location",
+        "OrcaSlicer.conf:app.tls_cert_store_accepted",
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:print_host",
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:printhost_apikey"
+      ]
+    },
+    "cachyos": {
+      "orcaslicer_version": "2.4.2",
+      "files": [
+        {
+          "path": "OrcaSlicer.conf",
+          "sha256": "eac73ff100b6cb2e570249805fea31d6d19b0d20a09dc1de66b5c308c69f7b35"
+        },
+        {
+          "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
+          "sha256": "cd4e835ff63974d008005aa96ae1f71c6a4735157c3848bd0e325f9ed3d08a0d"
+        }
+      ],
+      "custom_machine_presets": 1,
+      "custom_process_presets": 0,
+      "custom_filament_presets": 0,
+      "removed_fields": [
+        "OrcaSlicer.conf:recent",
+        "OrcaSlicer.conf:app.slicer_uuid",
+        "OrcaSlicer.conf:app.download_path",
+        "OrcaSlicer.conf:app.last_export_path",
+        "OrcaSlicer.conf:app.last_backup_path",
+        "OrcaSlicer.conf:app.preset_folder",
+        "OrcaSlicer.conf:app.tls_accepted_cert_store_location",
+        "OrcaSlicer.conf:app.tls_cert_store_accepted",
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:print_host",
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:printhost_apikey"
+      ]
+    }
+  },
+  "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources."
+}

@@ -47,3 +47,27 @@ The existing settings on both computers were backed up before installation. Both
 The first physical `G34` / `G29` cycle and the firmware's 9 by 9 grid remain to be verified. No calibration or motion commands were executed on the active print.
 
 References: [Marlin G34](https://marlinfw.org/docs/gcode/G034-zsaa.html), [bilinear G29](https://marlinfw.org/docs/gcode/G029-abl-bilinear.html), [M420](https://marlinfw.org/docs/gcode/M420.html), and [M83](https://marlinfw.org/docs/gcode/M083.html).
+
+## OrcaSlicer user configuration backups
+
+The [configuration snapshots](orcaslicer/backups/) contain every current user preset JSON and metadata file found on both computers, plus each computer's sanitized `OrcaSlicer.conf` application preferences. The [manifest](orcaslicer/backups/manifest.json) records versions, inventories, checksums and the fields removed from the public copies.
+
+| Computer | OrcaSlicer | Included user presets |
+| --- | --- | --- |
+| [MacBook](orcaslicer/backups/macos/) | 2.5.3 | Micro Swiss printer preset and the custom No-brim process preset, with their metadata |
+| [CachyOS desktop](orcaslicer/backups/cachyos/) | 2.4.2 | Micro Swiss printer preset; no custom process presets were present |
+
+Neither computer had custom filament presets. The selected filament was the stock `Generic PETG @System`; installed stock filament choices also included Generic PLA and Generic ABS. Stock vendor packages and printer resources are supplied by OrcaSlicer and are not user configuration. Logs, caches, runtime locks and dismissed-hint state are not included.
+
+These public copies omit OctoPrint API keys and host addresses, device identifiers, recent-file history, local directory paths and local certificate-store state. Private local backups retain the original configuration. No account credentials or private connection settings should be committed here.
+
+### Restore
+
+Close OrcaSlicer and back up the destination configuration first. Use the matching computer's snapshot with its recorded OrcaSlicer version, copying `OrcaSlicer.conf` and the included `user` directory into the configuration directory:
+
+- macOS: `~/Library/Application Support/OrcaSlicer`
+- CachyOS Flatpak: `~/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer`
+
+Ensure the stock BIQU B1 and Generic filament presets are installed, then reopen OrcaSlicer and enter the OctoPrint address and API key locally. The configuration retains the selected `BIQU B1 (0.4 nozzle) - Octoprint` printer preset. For importing just the profiles, use OrcaSlicer's **File > Import > Import Configs** with the [portable printer JSON](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json) and the [Mac's No-brim process JSON](orcaslicer/backups/macos/user/default/process/0.20mm%20Standard%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json).
+
+When changing a preset, refresh the relevant sanitized snapshots and their manifest as well as the portable preset. The copies under `backups` are snapshots, not a live sync between the computers.

@@ -1,0 +1,31 @@
+{
+    "from": "User",
+    "inherits": "BIQU B1 (0.4 nozzle)",
+    "name": "BIQU B1 (0.4 nozzle) - Octoprint",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "printer_settings_id": "BIQU B1 (0.4 nozzle) - Octoprint",
+    "version": "2.4.0.4",
+    "machine_start_gcode": "; blue Squidward / BIQU B1 - OrcaSlicer start G-code\n; Marlin automatic bilinear leveling, BLTouch, independent dual Z\n\nG21                                      ; Millimetres\nG90                                      ; Absolute XYZ positioning\nM83                                      ; Relative extrusion\n\nM140 S[bed_temperature_initial_layer_single]\nM104 S150                                ; Reduce ooze while preparing the bed\nG28                                      ; Home all axes\nM190 S[bed_temperature_initial_layer_single]\nM109 R150                                ; Wait for the probing nozzle temperature\n\nM420 S0                                  ; Do not reuse an old mesh during alignment\nG34                                      ; Align the independent Z motors\nG28 Z                                    ; Re-home after gantry alignment\nG29                                      ; Probe the firmware-configured grid and enable leveling\n\nM104 S[nozzle_temperature_initial_layer]\nM109 S[nozzle_temperature_initial_layer]\n\nG92 E0\nG1 Z5 F3000\nG1 X5 Y10 F6000\nG1 Z0.30 F1200\nG1 Y200 E15 F1200\nG1 X5.5 F6000\nG1 Y10 E15 F1200\nG92 E0\nG1 E-0.5 F1800\nG1 Z2 F3000\nG1 E0.5 F1800\nG92 E0\n",
+    "machine_end_gcode": "; blue Squidward / BIQU B1 - OrcaSlicer end G-code\n\nG90                                      ; Absolute XYZ positioning\nM83                                      ; Relative extrusion\n; OrcaSlicer already performs the configured final retraction before this block.\nM104 S0                                  ; Hotend off\nM140 S0                                  ; Bed off\nM107                                     ; Part cooling fan off\n\n{if max_layer_z < printable_height}\nG1 Z{min(max_layer_z+10, printable_height)} F600\n{endif}\n{if max_layer_z <= printable_height-1}\nG1 X0 Y{print_bed_max[1]} F3000            ; Present the bed after lifting clear\n{endif}\n\nM400                                     ; Finish the parking moves\nM84 X Y E                                ; Do not explicitly disable the Z motors\n",
+    "use_relative_e_distances": "1",
+    "extruder_type": [
+        "Direct Drive"
+    ],
+    "retraction_length": [
+        "1"
+    ],
+    "retraction_speed": [
+        "35"
+    ],
+    "deretraction_speed": [
+        "35"
+    ],
+    "retract_length_toolchange": [
+        "1"
+    ]
+}
