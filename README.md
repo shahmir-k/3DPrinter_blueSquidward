@@ -10,6 +10,7 @@ A complete reengineering of the BigTreeTech BIQU B1
 - [End G-code](gcode/end.gcode): use OrcaSlicer's final retraction, shut down heaters and the part fan, lift within the configured height, and present the bed at an explicit speed. Parking is skipped when less than 1 mm of vertical clearance remains. Z motors are not explicitly disabled.
 - [Portable printer preset](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json): inherits OrcaSlicer's stock BIQU B1 0.4 mm profile, overrides both machine scripts, and explicitly uses relative extrusion. OctoPrint connection details and credentials are excluded; configure those locally.
 - [Cura-style 80 mm/s process preset](orcaslicer/process/0.20mm%20Cura-style%2080%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json): the selected default process for this custom printer on both computers.
+- [80 accuracy process preset](orcaslicer/process/80%20accuracy.json): a separate copy of the 80 mm/s preset with Outer/Inner wall order for fitting OpenGrid parts.
 - [Recovered original start G-code](gcode/archive/2026-09-06-start.gcode): preserved byte for byte from the CachyOS KDE clipboard history, copied on September 6, 2026. SHA-256: `872a23a466a43830aa5861f4086a95791fff7afc40a0cb130cd6f36ba7d4b005`.
 
 The recovered file contains only the start sequence. The end sequence is a reviewed replacement for OrcaSlicer's stock BIQU B1 end code. It does not add another retract after OrcaSlicer's automatic 1 mm final retraction. These working scripts were prepared with AI assistance on December 6, 2026.
@@ -51,6 +52,12 @@ The portable process JSON uses single-extruder scalar speed values for OrcaSlice
 
 References: [Cura's linked speed definitions](https://github.com/Ultimaker/Cura/blob/main/resources/definitions/fdmprinter.def.json) and [OrcaSlicer speed settings](https://github.com/OrcaSlicer/OrcaSlicer/wiki/speed_settings_other_layers_speed).
 
+### 80 accuracy preset
+
+`80 accuracy` is installed on the MacBook and CachyOS desktop. It copies the Cura-style 80 mm/s process and changes only **Walls printing order** to **Outer/Inner** (`wall_sequence: outer wall/inner wall`), plus the preset's name and identifier. It retains 80 mm/s inner walls and infill, 40 mm/s outer walls, 0.20 mm layers, no brim, and the other original process settings. The original 80 mm/s preset remains available.
+
+Select `80 accuracy` and slice again to use the new wall order; existing G-code is unchanged. OrcaSlicer's [wall-order documentation](https://github.com/OrcaSlicer/OrcaSlicer/wiki/quality_settings_wall_and_surfaces#outerinner) describes the dimensional-accuracy benefit of printing the outer wall first. This is a separate preset for evaluating OpenGrid fit, not a physically calibrated tolerance correction. The Mac's import succeeded, and both installed JSON files were checked to differ from their respective 80 mm/s originals only in wall order, name, and identifier. Physical fit with this preset has not yet been verified.
+
 ### Firmware requirements and mesh size
 
 The start sequence expects Marlin automatic bilinear bed leveling with a BLTouch and working independent-Z alignment. `G29` uses the grid compiled into the firmware. This file does **not** force or verify a 9 by 9 grid. For bilinear leveling, the firmware's `GRID_MAX_POINTS_X` and `GRID_MAX_POINTS_Y` must both be 9 to probe 81 locations. A firmware configured for UBL requires a different sequence.
@@ -75,8 +82,8 @@ The [configuration snapshots](orcaslicer/backups/) contain every current user pr
 
 | Computer | OrcaSlicer | Included user presets |
 | --- | --- | --- |
-| [MacBook](orcaslicer/backups/macos/) | 2.5.3 | Micro Swiss printer preset, selected Cura-style 80 process, and original No-brim process, with their metadata |
-| [CachyOS desktop](orcaslicer/backups/cachyos/) | 2.4.2 | Micro Swiss printer preset and selected Cura-style 80 process |
+| [MacBook](orcaslicer/backups/macos/) | 2.5.3 | Micro Swiss printer preset, Cura-style 80 process, 80 accuracy process, and original No-brim process, with their metadata |
+| [CachyOS desktop](orcaslicer/backups/cachyos/) | 2.4.2 | Micro Swiss printer preset, Cura-style 80 process, and 80 accuracy process |
 
 Neither computer had custom filament presets. The selected filament was the stock `Generic PETG @System`; installed stock filament choices also included Generic PLA and Generic ABS. Stock vendor packages and printer resources are supplied by OrcaSlicer and are not user configuration. Logs, caches, runtime locks and dismissed-hint state are not included.
 

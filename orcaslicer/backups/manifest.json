@@ -33,10 +33,18 @@
         {
           "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.json",
           "sha256": "d5bab69ea5382a2cfe80a1a10879d51f8f16ea6848d46a4e4055ab946a31b2cb"
+        },
+        {
+          "path": "user/default/process/80 accuracy.info",
+          "sha256": "0bc0014846c8eeb62826d288776552d0f89e4eff96dba4d146df3cde5f59ebc4"
+        },
+        {
+          "path": "user/default/process/80 accuracy.json",
+          "sha256": "5ea03f9aed94a6dd53ac42c260e3b7d1e5bf08621157294ac0c53cf5d0a5e7b6"
         }
       ],
       "custom_machine_presets": 1,
-      "custom_process_presets": 2,
+      "custom_process_presets": 3,
       "custom_filament_presets": 0,
       "removed_fields": [
         "OrcaSlicer.conf:local_machines",
@@ -69,10 +77,14 @@
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
           "sha256": "051de58faed7f30f94cbcaa9f0750e3f872c49ea672a9eeda3df07e6e32bfad4"
+        },
+        {
+          "path": "user/default/process/80 accuracy.json",
+          "sha256": "e01a94ccdc240a4089317352ae82a50c10a5a55eb3265277a6cd51bf4e2b9be8"
         }
       ],
       "custom_machine_presets": 1,
-      "custom_process_presets": 1,
+      "custom_process_presets": 2,
       "custom_filament_presets": 0,
       "removed_fields": [
         "OrcaSlicer.conf:recent",
@@ -88,5 +100,6 @@
       ]
     }
   },
-  "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources."
+  "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources.",
+  "updated_utc": "2026-12-08T18:27:00.974182+00:00"
 }
