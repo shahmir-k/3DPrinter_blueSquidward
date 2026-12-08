@@ -1,13 +1,14 @@
 {
-  "created_utc": "2026-12-07T04:31:54.750439+00:00",
+  "created_utc": "2026-12-08T04:01:28.659108+00:00",
   "scope": "All current user preset JSON/metadata files and sanitized application preferences on both machines.",
   "hosts": {
     "macos": {
       "orcaslicer_version": "2.5.3",
+      "selected_process": "0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim",
       "files": [
         {
           "path": "OrcaSlicer.conf",
-          "sha256": "09648590d1d2d294bf0586afa080e16391c60a7f179e87569e5f67d31f188633"
+          "sha256": "8a21a4c6d5fe6df21bebe51e9f43a2c8b784338efb1320fdd3adaf3ef3eec5be"
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.info",
@@ -15,7 +16,15 @@
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "cd4e835ff63974d008005aa96ae1f71c6a4735157c3848bd0e325f9ed3d08a0d"
+          "sha256": "171724f033bfc621eba3c787b54b247f3d0331afff5cb438bce30a609cd5f8e4"
+        },
+        {
+          "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.info",
+          "sha256": "29abe96e920daeba1f3ee2a9492528c16e188708205e2fd0b4331a115dec5559"
+        },
+        {
+          "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
+          "sha256": "2e6cea7726d5f5c85f4df3f49752f3385c7455f38df4d5e09376f6e7599dc4d8"
         },
         {
           "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.info",
@@ -27,7 +36,7 @@
         }
       ],
       "custom_machine_presets": 1,
-      "custom_process_presets": 1,
+      "custom_process_presets": 2,
       "custom_filament_presets": 0,
       "removed_fields": [
         "OrcaSlicer.conf:local_machines",
@@ -47,18 +56,23 @@
     },
     "cachyos": {
       "orcaslicer_version": "2.4.2",
+      "selected_process": "0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim",
       "files": [
         {
           "path": "OrcaSlicer.conf",
-          "sha256": "eac73ff100b6cb2e570249805fea31d6d19b0d20a09dc1de66b5c308c69f7b35"
+          "sha256": "f9953b760edae367e6803da5ace4229e6183ccd6c62a2fbe1d9fb839f253e6bd"
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "cd4e835ff63974d008005aa96ae1f71c6a4735157c3848bd0e325f9ed3d08a0d"
+          "sha256": "171724f033bfc621eba3c787b54b247f3d0331afff5cb438bce30a609cd5f8e4"
+        },
+        {
+          "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
+          "sha256": "051de58faed7f30f94cbcaa9f0750e3f872c49ea672a9eeda3df07e6e32bfad4"
         }
       ],
       "custom_machine_presets": 1,
-      "custom_process_presets": 0,
+      "custom_process_presets": 1,
       "custom_filament_presets": 0,
       "removed_fields": [
         "OrcaSlicer.conf:recent",

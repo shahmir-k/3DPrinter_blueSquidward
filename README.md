@@ -4,11 +4,12 @@ A complete reengineering of the BigTreeTech BIQU B1
 
 ![image](frontpic20210801_232841.jpg)
 
-## OrcaSlicer machine G-code
+## OrcaSlicer presets and machine G-code
 
 - [Start G-code](gcode/start.gcode): heat the bed, stabilize the nozzle at 150 C, home, align the independent Z motors with `G34`, re-home Z, probe with `G29`, then heat the nozzle fully and purge.
 - [End G-code](gcode/end.gcode): use OrcaSlicer's final retraction, shut down heaters and the part fan, lift within the configured height, and present the bed at an explicit speed. Parking is skipped when less than 1 mm of vertical clearance remains. Z motors are not explicitly disabled.
 - [Portable printer preset](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json): inherits OrcaSlicer's stock BIQU B1 0.4 mm profile, overrides both machine scripts, and explicitly uses relative extrusion. OctoPrint connection details and credentials are excluded; configure those locally.
+- [Cura-style 80 mm/s process preset](orcaslicer/process/0.20mm%20Cura-style%2080%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json): the selected default process for this custom printer on both computers.
 - [Recovered original start G-code](gcode/archive/2026-09-06-start.gcode): preserved byte for byte from the CachyOS KDE clipboard history, copied on September 6, 2026. SHA-256: `872a23a466a43830aa5861f4086a95791fff7afc40a0cb130cd6f36ba7d4b005`.
 
 The recovered file contains only the start sequence. The end sequence is a reviewed replacement for OrcaSlicer's stock BIQU B1 end code. It does not add another retract after OrcaSlicer's automatic 1 mm final retraction. These working scripts were prepared with AI assistance on December 6, 2026.
@@ -29,6 +30,26 @@ The user confirmed that this printer has the **original Micro Swiss direct-drive
 These are starting settings for calibration, not measured optimal values for every filament. Micro Swiss's [original-kit installation instructions](https://cdn.shopify.com/s/files/1/1210/0176/files/Micro_Swiss_Direct_Drive_Extruder_Installation_Instructions.pdf) recommend no more than 1.5 mm retraction at 35 mm/s. Filament-specific retraction overrides can supersede the machine settings and must be checked when selecting a different filament. The former extra 4 mm end-script retract stacked on top of the slicer's final retraction and has been removed.
 
 The manufacturer gives 130 E-steps/mm as a starting point for the original extruder, not a universal calibrated value. Existing firmware E-steps, probe/home offsets, PID values, temperatures, flow, motion limits and pressure advance are not replaced automatically. The custom toolhead mount can change reachable bed dimensions and probe clearances; those and extrusion calibration still require physical verification. No NG-specific 400 E-steps/mm value belongs in this profile.
+
+### Cura-style 80 mm/s speed preset
+
+`0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim` is installed and selected on the MacBook and CachyOS desktop. The custom printer's `default_print_profile` also points to it. The earlier slow No-brim preset remains available on the Mac as a rollback option.
+
+| Feature | Target speed |
+| --- | --- |
+| Inner walls, sparse infill and internal solid infill | 80 mm/s |
+| Outer walls and top surfaces | 40 mm/s |
+| Gap infill | 40 mm/s |
+| Support / support interface | 80 / 40 mm/s |
+| First-layer walls / first-layer infill | 20 / 40 mm/s |
+| Travel | 150 mm/s, inherited |
+| External bridges | 25 mm/s, inherited |
+
+This implements the requested 80 mm/s pattern with slower visible surfaces; the original saved Cura profile was unavailable. Orca's feature speeds remain independent when editing the preset. The 0.20 mm layers, no-brim choice, 1 mm / 35 mm/s Micro Swiss retraction, 10 mm3/s filament flow cap, cooling slowdowns and existing acceleration limits are preserved. Short moves, bridges, overhangs and cooling-limited layers can run below their nominal speed targets.
+
+The portable process JSON uses single-extruder scalar speed values for OrcaSlicer 2.4.2 compatibility; the Mac's native saved copy uses the equivalent one-element arrays supported by 2.5.3. The settings were checked in generated G-code from both versions, and the Mac's live speed fields were rechecked after restart. Physical print-quality tuning of the faster preset remains pending. Existing G-code retains its previous speeds and needs to be sliced again.
+
+References: [Cura's linked speed definitions](https://github.com/Ultimaker/Cura/blob/main/resources/definitions/fdmprinter.def.json) and [OrcaSlicer speed settings](https://github.com/OrcaSlicer/OrcaSlicer/wiki/speed_settings_other_layers_speed).
 
 ### Firmware requirements and mesh size
 
@@ -54,8 +75,8 @@ The [configuration snapshots](orcaslicer/backups/) contain every current user pr
 
 | Computer | OrcaSlicer | Included user presets |
 | --- | --- | --- |
-| [MacBook](orcaslicer/backups/macos/) | 2.5.3 | Micro Swiss printer preset and the custom No-brim process preset, with their metadata |
-| [CachyOS desktop](orcaslicer/backups/cachyos/) | 2.4.2 | Micro Swiss printer preset; no custom process presets were present |
+| [MacBook](orcaslicer/backups/macos/) | 2.5.3 | Micro Swiss printer preset, selected Cura-style 80 process, and original No-brim process, with their metadata |
+| [CachyOS desktop](orcaslicer/backups/cachyos/) | 2.4.2 | Micro Swiss printer preset and selected Cura-style 80 process |
 
 Neither computer had custom filament presets. The selected filament was the stock `Generic PETG @System`; installed stock filament choices also included Generic PLA and Generic ABS. Stock vendor packages and printer resources are supplied by OrcaSlicer and are not user configuration. Logs, caches, runtime locks and dismissed-hint state are not included.
 
@@ -68,6 +89,6 @@ Close OrcaSlicer and back up the destination configuration first. Use the matchi
 - macOS: `~/Library/Application Support/OrcaSlicer`
 - CachyOS Flatpak: `~/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer`
 
-Ensure the stock BIQU B1 and Generic filament presets are installed, then reopen OrcaSlicer and enter the OctoPrint address and API key locally. The configuration retains the selected `BIQU B1 (0.4 nozzle) - Octoprint` printer preset. For importing just the profiles, use OrcaSlicer's **File > Import > Import Configs** with the [portable printer JSON](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json) and the [Mac's No-brim process JSON](orcaslicer/backups/macos/user/default/process/0.20mm%20Standard%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json).
+Ensure the stock BIQU B1 and Generic filament presets are installed, then reopen OrcaSlicer and enter the OctoPrint address and API key locally. The configuration retains the selected `BIQU B1 (0.4 nozzle) - Octoprint` printer and Cura-style 80 process. For importing just the profiles, use OrcaSlicer's **File > Import > Import Configs**, importing the [Cura-style process JSON](orcaslicer/process/0.20mm%20Cura-style%2080%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json) before the [portable printer JSON](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json), then select the Cura-style process.
 
 When changing a preset, refresh the relevant sanitized snapshots and their manifest as well as the portable preset. The copies under `backups` are snapshots, not a live sync between the computers.
