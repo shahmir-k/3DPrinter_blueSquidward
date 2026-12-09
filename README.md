@@ -10,7 +10,7 @@ A complete reengineering of the BigTreeTech BIQU B1
 - [End G-code](gcode/end.gcode): use OrcaSlicer's final retraction, shut down heaters and the part fan, lift within the configured height, and present the bed at an explicit speed. Parking is skipped when less than 1 mm of vertical clearance remains. Z motors are not explicitly disabled.
 - [Portable printer preset](orcaslicer/BIQU%20B1%20%280.4%20nozzle%29%20-%20Octoprint.json): inherits OrcaSlicer's stock BIQU B1 0.4 mm profile, overrides both machine scripts, and explicitly uses relative extrusion. OctoPrint connection details and credentials are excluded; configure those locally.
 - [Cura-style 80 mm/s process preset](orcaslicer/process/0.20mm%20Cura-style%2080%20%40BIQU%20B1%20%280.4%20nozzle%29%20-%20No%20brim.json): the selected default process for this custom printer on both computers.
-- [80 accuracy process preset](orcaslicer/process/80%20accuracy.json): a separate copy of the 80 mm/s preset with Outer/Inner wall order for fitting OpenGrid parts.
+- [80 accuracy process preset](orcaslicer/process/80%20accuracy.json): a separate copy of the 80 mm/s preset with Outer/Inner wall order for fitting OpenGrid parts and Avoid crossing walls enabled for travel routing.
 - [Recovered original start G-code](gcode/archive/2026-09-06-start.gcode): preserved byte for byte from the CachyOS KDE clipboard history, copied on September 6, 2026. SHA-256: `872a23a466a43830aa5861f4086a95791fff7afc40a0cb130cd6f36ba7d4b005`.
 
 The recovered file contains only the start sequence. The end sequence is a reviewed replacement for OrcaSlicer's stock BIQU B1 end code. It does not add another retract after OrcaSlicer's automatic 1 mm final retraction. These working scripts were prepared with AI assistance on December 6, 2026.
@@ -54,9 +54,11 @@ References: [Cura's linked speed definitions](https://github.com/Ultimaker/Cura/
 
 ### 80 accuracy preset
 
-`80 accuracy` is installed on the MacBook and CachyOS desktop. It copies the Cura-style 80 mm/s process and changes only **Walls printing order** to **Outer/Inner** (`wall_sequence: outer wall/inner wall`), plus the preset's name and identifier. It retains 80 mm/s inner walls and infill, 40 mm/s outer walls, 0.20 mm layers, no brim, and the other original process settings. The original 80 mm/s preset remains available.
+`80 accuracy` is installed on the MacBook and CachyOS desktop. It copies the Cura-style 80 mm/s process, sets **Walls printing order** to **Outer/Inner** (`wall_sequence: outer wall/inner wall`), and enables **Avoid crossing walls** (`reduce_crossing_wall: 1`). It retains 80 mm/s inner walls and infill, 40 mm/s outer walls, 0.20 mm layers, no brim, and the other original process settings. The original 80 mm/s preset remains available.
 
-Select `80 accuracy` and slice again to use the new wall order; existing G-code is unchanged. OrcaSlicer's [wall-order documentation](https://github.com/OrcaSlicer/OrcaSlicer/wiki/quality_settings_wall_and_surfaces#outerinner) describes the dimensional-accuracy benefit of printing the outer wall first. This is a separate preset for evaluating OpenGrid fit, not a physically calibrated tolerance correction. The Mac's import succeeded, and both installed JSON files were checked to differ from their respective 80 mm/s originals only in wall order, name, and identifier. Physical fit with this preset has not yet been verified.
+The user reported on December 8, 2026 that OpenGrid pieces fit together with this preset's Outer/Inner order. On December 9, Avoid crossing walls was enabled and saved in the Mac's active preset and the CachyOS preset. Both saved copies were checked to preserve the other process settings. Orca will detour to avoid crossing walls where possible; the inherited maximum detour length remains 0, which leaves the detour limit disabled. Longer routes can increase print time, and travel between separate parts still requires crossing open space. Stringing improvement from this change has not yet been physically verified.
+
+Select `80 accuracy` and slice again to use these settings; existing G-code and a running print retain their original travel paths. References: OrcaSlicer's [wall order](https://github.com/OrcaSlicer/OrcaSlicer/wiki/quality_settings_wall_and_surfaces#outerinner) and [Avoid crossing walls](https://github.com/OrcaSlicer/OrcaSlicer/wiki/quality_settings_wall_and_surfaces#avoid-crossing-walls) documentation.
 
 ### Firmware requirements and mesh size
 

@@ -28,6 +28,7 @@
 		"Direct Drive Standard"
 	],
 	"print_settings_id": "80 accuracy",
+	"reduce_crossing_wall": "1",
 	"sparse_infill_speed": [
 		"80"
 	],

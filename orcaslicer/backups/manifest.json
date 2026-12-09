@@ -36,11 +36,11 @@
         },
         {
           "path": "user/default/process/80 accuracy.info",
-          "sha256": "0bc0014846c8eeb62826d288776552d0f89e4eff96dba4d146df3cde5f59ebc4"
+          "sha256": "209bfeaff1b97b540af9432626c1f4c8db85b7af6d5488c9c85499e6ff90ced4"
         },
         {
           "path": "user/default/process/80 accuracy.json",
-          "sha256": "5ea03f9aed94a6dd53ac42c260e3b7d1e5bf08621157294ac0c53cf5d0a5e7b6"
+          "sha256": "6daaddbce1a895b9554e2ed13d93bf0e12a55af97ceb2ebbce11e6ca846062ed"
         }
       ],
       "custom_machine_presets": 1,
@@ -80,7 +80,7 @@
         },
         {
           "path": "user/default/process/80 accuracy.json",
-          "sha256": "e01a94ccdc240a4089317352ae82a50c10a5a55eb3265277a6cd51bf4e2b9be8"
+          "sha256": "ee83162934a670c705885be9dbce09388171ad9bcf4afd0bd1a9e28cc1d0fe9d"
         }
       ],
       "custom_machine_presets": 1,
@@ -101,5 +101,5 @@
     }
   },
   "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources.",
-  "updated_utc": "2026-12-08T18:27:00.974182+00:00"
+  "updated_utc": "2026-12-09T05:14:37.043763+00:00"
 }
