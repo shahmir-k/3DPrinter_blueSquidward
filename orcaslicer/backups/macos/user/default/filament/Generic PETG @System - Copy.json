@@ -1,0 +1,23 @@
+{
+    "compatible_printers": [
+        "BIQU B1 (0.4 nozzle)"
+    ],
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive Extra High Flow",
+        "Bowden Standard",
+        "Bowden High Flow",
+        "Bowden Extra High Flow"
+    ],
+    "filament_settings_id": [
+        "Generic PETG @System - Copy"
+    ],
+    "from": "User",
+    "inherits": "Generic PETG @System",
+    "name": "Generic PETG @System - Copy",
+    "overhang_fan_threshold": [
+        "50%"
+    ],
+    "version": "2.4.0.26"
+}

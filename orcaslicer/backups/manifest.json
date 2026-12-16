@@ -7,20 +7,24 @@
       "selected_process": "0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim",
       "files": [
         {
-          "path": "OrcaSlicer.conf",
-          "sha256": "8a21a4c6d5fe6df21bebe51e9f43a2c8b784338efb1320fdd3adaf3ef3eec5be"
+          "path": "user/default/filament/Generic PETG @System - Copy.info",
+          "sha256": "88fbfb90cbad50e41ba5beaa4f46e645d80a770ac2ea7aa46c0925b46dd8bab2"
+        },
+        {
+          "path": "user/default/filament/Generic PETG @System - Copy.json",
+          "sha256": "8889a65290f8be553fb0a54358cd3110f58d25d749e0bb7b475823fb1af401f9"
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.info",
-          "sha256": "73a4fbd518ec55b1fd8f418e6eb11e1a203365ceda3463cad65c6c5b2d9b2c56"
+          "sha256": "56695c06decce860397c0dc2123d85350124bbf0e6fe1b06776491c401dcb42a"
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "171724f033bfc621eba3c787b54b247f3d0331afff5cb438bce30a609cd5f8e4"
+          "sha256": "216cdf1282de7a3b41666fa90906032155193bc36113a89e7e012f25fb4a8542"
         },
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.info",
-          "sha256": "29abe96e920daeba1f3ee2a9492528c16e188708205e2fd0b4331a115dec5559"
+          "sha256": "636aa6fb6afd90ffd9c4545fbc570a644b346e08f34cbad00873ff5b705afa21"
         },
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
@@ -28,7 +32,7 @@
         },
         {
           "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.info",
-          "sha256": "0bc0014846c8eeb62826d288776552d0f89e4eff96dba4d146df3cde5f59ebc4"
+          "sha256": "d42a03f7f65ab43e3e7186a3aa482b26ae3cf972be762c68c6b38106bc5a98e5"
         },
         {
           "path": "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.json",
@@ -36,30 +40,50 @@
         },
         {
           "path": "user/default/process/80 accuracy.info",
-          "sha256": "209bfeaff1b97b540af9432626c1f4c8db85b7af6d5488c9c85499e6ff90ced4"
+          "sha256": "fe8f227fac0cf533d364646c7d20cc3ee82496a866fe799970da28aedcb7f188"
         },
         {
           "path": "user/default/process/80 accuracy.json",
-          "sha256": "6daaddbce1a895b9554e2ed13d93bf0e12a55af97ceb2ebbce11e6ca846062ed"
+          "sha256": "604c464160a55768abba35199689edd6a6f69d6d931897d1663fec8af907d627"
+        },
+        {
+          "path": "OrcaSlicer.conf",
+          "sha256": "ef31773e6b953346c8094d1f00a22421e49fa955dd6c820cb96e9a894c1fe214"
         }
       ],
       "custom_machine_presets": 1,
       "custom_process_presets": 3,
-      "custom_filament_presets": 0,
+      "custom_filament_presets": 1,
       "removed_fields": [
-        "OrcaSlicer.conf:local_machines",
+        "OrcaSlicer.conf.app:download_path",
+        "OrcaSlicer.conf.app:last_backup_path",
+        "OrcaSlicer.conf.app:last_export_path",
+        "OrcaSlicer.conf.app:preset_folder",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_0",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_1",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_2",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_3",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_4",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_column_5",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_height",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_width",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_x",
+        "OrcaSlicer.conf.app:print_host_queue_dialog_y",
+        "OrcaSlicer.conf.app:slicer_uuid",
+        "OrcaSlicer.conf.app:tls_accepted_cert_store_location",
+        "OrcaSlicer.conf.app:tls_cert_store_accepted",
+        "OrcaSlicer.conf.app:use_encrypted_token_file",
         "OrcaSlicer.conf:last_selected_machine",
+        "OrcaSlicer.conf:local_machines",
         "OrcaSlicer.conf:recent",
         "OrcaSlicer.conf:recent_projects",
-        "OrcaSlicer.conf:app.slicer_uuid",
-        "OrcaSlicer.conf:app.download_path",
-        "OrcaSlicer.conf:app.last_export_path",
-        "OrcaSlicer.conf:app.last_backup_path",
-        "OrcaSlicer.conf:app.preset_folder",
-        "OrcaSlicer.conf:app.tls_accepted_cert_store_location",
-        "OrcaSlicer.conf:app.tls_cert_store_accepted",
+        "user/default/filament/Generic PETG @System - Copy.info:user_id",
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.info:user_id",
         "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:print_host",
-        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:printhost_apikey"
+        "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:printhost_apikey",
+        "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.info:user_id",
+        "user/default/process/0.20mm Standard @BIQU B1 (0.4 nozzle) - No brim.info:user_id",
+        "user/default/process/80 accuracy.info:user_id"
       ]
     },
     "cachyos": {
@@ -67,12 +91,8 @@
       "selected_process": "0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim",
       "files": [
         {
-          "path": "OrcaSlicer.conf",
-          "sha256": "f9953b760edae367e6803da5ace4229e6183ccd6c62a2fbe1d9fb839f253e6bd"
-        },
-        {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "171724f033bfc621eba3c787b54b247f3d0331afff5cb438bce30a609cd5f8e4"
+          "sha256": "216cdf1282de7a3b41666fa90906032155193bc36113a89e7e012f25fb4a8542"
         },
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
@@ -81,25 +101,42 @@
         {
           "path": "user/default/process/80 accuracy.json",
           "sha256": "ee83162934a670c705885be9dbce09388171ad9bcf4afd0bd1a9e28cc1d0fe9d"
+        },
+        {
+          "path": "OrcaSlicer.conf",
+          "sha256": "fe7c1361b455272bc29103eab2f010d7ab6d26eb2ba892ea210984de8826634c"
         }
       ],
       "custom_machine_presets": 1,
       "custom_process_presets": 2,
       "custom_filament_presets": 0,
       "removed_fields": [
+        "OrcaSlicer.conf.app:download_path",
+        "OrcaSlicer.conf.app:last_backup_path",
+        "OrcaSlicer.conf.app:last_export_path",
+        "OrcaSlicer.conf.app:preset_folder",
+        "OrcaSlicer.conf.app:slicer_uuid",
+        "OrcaSlicer.conf.app:tls_accepted_cert_store_location",
+        "OrcaSlicer.conf.app:tls_cert_store_accepted",
+        "OrcaSlicer.conf.app:use_encrypted_token_file",
         "OrcaSlicer.conf:recent",
-        "OrcaSlicer.conf:app.slicer_uuid",
-        "OrcaSlicer.conf:app.download_path",
-        "OrcaSlicer.conf:app.last_export_path",
-        "OrcaSlicer.conf:app.last_backup_path",
-        "OrcaSlicer.conf:app.preset_folder",
-        "OrcaSlicer.conf:app.tls_accepted_cert_store_location",
-        "OrcaSlicer.conf:app.tls_cert_store_accepted",
         "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:print_host",
         "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json:printhost_apikey"
       ]
     }
   },
   "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources.",
-  "updated_utc": "2026-12-09T05:14:37.043763+00:00"
+  "updated_utc": "2026-12-16T06:41:15.245300+00:00",
+  "retraction_calibration": {
+    "date": "2026-12-16",
+    "nozzle_temperature_c": 255,
+    "retraction_mm": 5,
+    "speed_mm_s": 35,
+    "tested_range_mm": [
+      1.5,
+      5.0
+    ],
+    "step_mm": 0.1,
+    "observation": "User reported only the top 5.0 mm band had no blobs and only thin stringing."
+  }
 }

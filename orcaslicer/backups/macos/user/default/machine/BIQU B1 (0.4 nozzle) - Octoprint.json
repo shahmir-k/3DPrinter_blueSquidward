@@ -17,7 +17,7 @@
         "Direct Drive"
     ],
     "retraction_length": [
-        "1"
+        "5"
     ],
     "retraction_speed": [
         "35"
@@ -26,7 +26,7 @@
         "35"
     ],
     "retract_length_toolchange": [
-        "1"
+        "5"
     ],
     "default_print_profile": "0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim"
 }

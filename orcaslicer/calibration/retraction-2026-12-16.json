@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-16",
+  "printer": "BIQU B1 / blue Squidward",
+  "extruder": "Original Micro Swiss direct drive",
+  "material": "PETG; user reports a new dry roll",
+  "nozzle_temperature_c": 255,
+  "retraction_speed_mm_s": 35,
+  "deretraction_speed_mm_s": 35,
+  "tests": [
+    {
+      "range_mm": [
+        1.0,
+        1.5
+      ],
+      "step_mm": 0.1,
+      "result": "Thick strands/blobs throughout, noticeably less at the top."
+    },
+    {
+      "range_mm": [
+        1.5,
+        5.0
+      ],
+      "step_mm": 0.1,
+      "height_mm": 36.4,
+      "result": "User reported only the top band had no blobs and only thin stringing.",
+      "gcode_sha256": "822e3e0c8e9955b8dac8ef6de14e8ff7bae705ebd4ab5526eb03b50b1ddb8020"
+    }
+  ],
+  "selected_retraction_mm": 5,
+  "toolchange_retraction_mm": 5,
+  "residual_issue": "Thin stringing remains.",
+  "installed_on": [
+    "macOS",
+    "CachyOS"
+  ],
+  "existing_projects": "Re-select the updated printer preset and re-slice old 3MF projects, which may contain embedded overrides.",
+  "validation": {
+    "macos": "OrcaSlicer 2.5.3 slice passed; emitted 5 mm retraction including final retract",
+    "cachyos": "OrcaSlicer 2.4.2 slice passed; emitted 5 mm retraction including final retract",
+    "snapshots": "All manifest checksums verified"
+  }
+}
