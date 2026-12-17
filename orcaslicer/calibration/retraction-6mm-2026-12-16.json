@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "retraction_mm": 6,
+  "toolchange_retraction_mm": 6,
+  "retraction_speed_mm_s": 35,
+  "deretraction_speed_mm_s": 35,
+  "nozzle_temperature_c": 255,
+  "reason": "User requested 6 mm after the 5 mm tower band had no blobs but still had thin stringing.",
+  "physical_validation": "Not yet printed; 5 mm remains the best physically tested tower value.",
+  "installed_on": [
+    "macOS",
+    "CachyOS"
+  ],
+  "applies_to": "All current process presets, including 80 accuracy, inherit machine retraction without a filament override.",
+  "validation": {
+    "macos": {
+      "orcaslicer_version": "2.5.3",
+      "completed_6mm_cycles": 5018,
+      "final_retraction_mm": 6,
+      "gcode_sha256": "41c987c7100c45b9512fe1340115760870c7cb0e622f56a3393238a13bb10cd9"
+    },
+    "cachyos": {
+      "orcaslicer_version": "2.4.2",
+      "completed_6mm_cycles": 5222,
+      "final_retraction_mm": 6,
+      "gcode_sha256": "0773e3c630c8c223a063b5647445403ced79f4ecf945ef5efb6cbfbfb25fe369"
+    }
+  }
+}

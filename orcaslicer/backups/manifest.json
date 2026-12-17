@@ -20,7 +20,7 @@
         },
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "216cdf1282de7a3b41666fa90906032155193bc36113a89e7e012f25fb4a8542"
+          "sha256": "c0093ef34aa57f43aec6af174590fff5aedb6f07c9352eb7429918562bdc67a4"
         },
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.info",
@@ -92,7 +92,7 @@
       "files": [
         {
           "path": "user/default/machine/BIQU B1 (0.4 nozzle) - Octoprint.json",
-          "sha256": "216cdf1282de7a3b41666fa90906032155193bc36113a89e7e012f25fb4a8542"
+          "sha256": "c0093ef34aa57f43aec6af174590fff5aedb6f07c9352eb7429918562bdc67a4"
         },
         {
           "path": "user/default/process/0.20mm Cura-style 80 @BIQU B1 (0.4 nozzle) - No brim.json",
@@ -126,7 +126,7 @@
     }
   },
   "excluded": "Credentials, print-host addresses, device identities, local file history and paths, runtime state, logs/caches, and bundled OrcaSlicer vendor resources.",
-  "updated_utc": "2026-12-16T06:41:15.245300+00:00",
+  "updated_utc": "2026-12-17T01:00:58.210852+00:00",
   "retraction_calibration": {
     "date": "2026-12-16",
     "nozzle_temperature_c": 255,
@@ -138,5 +138,12 @@
     ],
     "step_mm": 0.1,
     "observation": "User reported only the top 5.0 mm band had no blobs and only thin stringing."
+  },
+  "current_retraction": {
+    "retraction_mm": 6,
+    "toolchange_retraction_mm": 6,
+    "speed_mm_s": 35,
+    "source": "User-requested follow-up after 5 mm tower result; 6 mm not physically tested.",
+    "record": "orcaslicer/calibration/retraction-6mm-2026-12-16.json"
   }
 }
